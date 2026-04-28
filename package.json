@@ -1,0 +1,31 @@
+{
+  "name": "knowledge-explainer-skill",
+  "version": "0.1.0",
+  "description": "把一份 markdown 文稿,自动生成讲解动画视频 — Powered by Remotion + AI Agent",
+  "bin": {
+    "knowledge-explainer": "./cli.js"
+  },
+  "scripts": {
+    "build": "node cli.js examples/script.md out/example.mp4",
+    "studio": "npx remotion studio src/_generated_index.jsx"
+  },
+  "keywords": [
+    "remotion",
+    "video",
+    "ai",
+    "explainer",
+    "knowledge",
+    "skill",
+    "claude-code"
+  ],
+  "author": "nyx-research-lab",
+  "license": "MIT",
+  "dependencies": {
+    "@remotion/bundler": "^4.0.450",
+    "@remotion/cli": "^4.0.450",
+    "@remotion/renderer": "^4.0.450",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "remotion": "^4.0.450"
+  }
+}
