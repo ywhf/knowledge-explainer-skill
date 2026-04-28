@@ -14,7 +14,7 @@ node cli.js examples/script.md out/example.mp4
 |---|---|
 | 一份分页 markdown(类似 PPT 大纲) | 1280×720 mp4,带动画、过渡、配色 |
 
-每页文稿对应一个**版式**(template),内置 5 种常用版式:
+每页文稿对应一个**版式**(template),内置 6 种常用版式:
 
 | 版式 | 用途 |
 |---|---|
@@ -22,6 +22,7 @@ node cli.js examples/script.md out/example.mp4
 | `ContentCard` | 标题 + 列表(知识点 / 步骤 / 要点) |
 | `TwoColumn` | 输入 → 箭头 → 输出对比 |
 | `Triangle` | 几何题专用(动画绘制 + 公式 + 答案) |
+| `BeforeAfter` | **数值/时长前后对比**(波形条 / 时间轴削减,动画化) |
 | `Outro` | 收尾大字 + CTA |
 
 不够用?**让你的 AI agent(Claude Code / Cursor / Hermes)** 在 `custom/` 目录创建自定义版式,文件名跟 script.md 里的段名一致即可。

@@ -53,7 +53,12 @@ type: video-generation
 | `ContentCard` | `title, items[], color` | 知识点列表 / 步骤拆解 |
 | `TwoColumn` | `title, left[], right[], callout` | 输入→输出对比 |
 | `Triangle` | `base, height, formula, result` | 三角形几何题 |
+| `BeforeAfter` | `title, before, after, unit, viz` | **数值/时长前后对比**(波形条 / 时间轴削减,动画) |
 | `Outro` | `title, cta` | 收尾 / CTA |
+
+`BeforeAfter` 的 `viz`:
+- `bars` — 两组波形条柱对比(适合数值类:音量、得分、占比)
+- `duration` — 横条对比 + 削掉的碎片飞出(适合时长类:剪辑前后、加载耗时)
 
 ## Custom 模板生成原则
 

@@ -10,6 +10,7 @@ const TEMPLATES = {
   ContentCard: {file: '../templates/ContentCard.jsx', export: 'ContentCard'},
   TwoColumn:   {file: '../templates/TwoColumn.jsx',   export: 'TwoColumn'},
   Triangle:    {file: '../templates/Triangle.jsx',    export: 'Triangle'},
+  BeforeAfter: {file: '../templates/BeforeAfter.jsx', export: 'BeforeAfter'},
   Outro:       {file: '../templates/Outro.jsx',       export: 'Outro'},
 };
 
