@@ -37,6 +37,7 @@ const compName = 'GeneratedVideo';
 const result = generateComposition(parsed, compName);
 const generatedJsx = path.join(repoRoot, 'src/_generated.jsx');
 const generatedIndex = path.join(repoRoot, 'src/_generated_index.jsx');
+fs.mkdirSync(path.dirname(generatedJsx), {recursive: true});
 fs.writeFileSync(generatedJsx, result.compositionCode);
 fs.writeFileSync(generatedIndex, result.indexCode);
 console.log(`   ✓ 写入 src/_generated.jsx`);
