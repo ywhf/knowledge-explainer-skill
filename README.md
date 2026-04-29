@@ -1,5 +1,7 @@
 # knowledge-explainer-skill
 
+**Author:** nyx研究所 · [GitHub](https://github.com/znyupup) · [B站 @nyx研究所](https://space.bilibili.com/4330525) · 小红书 @nyx研究所 · [X @znyupup_music](https://x.com/znyupup_music)
+
 把一份 **markdown 文稿**,自动生成**讲解动画视频** — Remotion + AI Agent 驱动。
 
 ```bash
