@@ -1,6 +1,6 @@
 ---
 name: knowledge-explainer-skill
-version: 0.1.0
+version: 0.2.0
 type: video-generation
 ---
 
@@ -29,11 +29,15 @@ type: video-generation
    - 复杂可视化(几何图、电路图等)用 `## CustomXxx` 段名
 
 3. **检查模板**
-   - 内置: Title / ContentCard / TwoColumn / Triangle / Outro
-   - 如果用户内容需要的版式不在内置里,**主动在 custom/ 创建 jsx 文件**
+   - 内置: Title / ContentCard / TwoColumn / Triangle / BeforeAfter / Outro(都是排版类)
+   - **真正的能力在 custom/** — 任何内置模板做不出来的(物理仿真、数据可视化、特效转场)主动写 jsx
      - 文件名 = script.md 里的段名(`## CustomFunFact` → `custom/CustomFunFact.jsx`)
      - 参考 [custom/_TEMPLATE.jsx.example](custom/_TEMPLATE.jsx.example)
-     - 用 Remotion API: useCurrentFrame / useVideoConfig / interpolate / spring
+     - 已有的 showcase 优先抄(范式覆盖广):
+       - [`custom/DoublePendulum.jsx`](custom/DoublePendulum.jsx) — 物理仿真(微分方程数值积分)
+       - [`custom/PaperFold.jsx`](custom/PaperFold.jsx) — 指数 / log scale 数据可视化
+       - [`custom/AlgorithmBubble.jsx`](custom/AlgorithmBubble.jsx) — 离散状态机 + 时间轴脚本编排
+     - 用 Remotion API: useCurrentFrame / useVideoConfig / interpolate / spring / useMemo
 
 4. **跑渲染**
    ```
@@ -63,10 +67,29 @@ type: video-generation
 ## Custom 模板生成原则
 
 - 每个 custom 文件 export 一个跟文件同名的 React component
-- 用 Remotion API 写动画(不要用 setTimeout / setInterval)
+- 用 Remotion API 写动画(**不要**用 setTimeout / setInterval / requestAnimationFrame — Remotion 是逐帧渲染,所有状态都从 frame 推导)
 - 字号:标签 14, 正文 22, 标题 28-44, 大字 60+
-- 颜色:bg #0a0a0f, 主色 #6c5ce7 / #00cec9, 文字 #fff
+- 颜色:bg #0a0a0f, 主色 #6c5ce7 / #00cec9, 文字 #fff,辅助色 #fdcb6e #fd79a8 #e17055 #74b9ff
 - 出现节奏:先静(0-22f)再入场,避免一次全出
+- 复杂仿真用 `useMemo(() => simulate(...), [deps])` 一次预计算所有帧,逐帧索引 — 见 DoublePendulum.jsx
+- 离散状态机用"时间轴脚本"模式 — 在组件外预生成"每帧的 state 数组",逐帧索引 — 见 AlgorithmBubble.jsx
+- 数据可视化优先 SVG(轻、清晰、好控制),CSS 用于动效层
+
+## 选择策略 — 排版 vs 自定义
+
+**用内置排版(快、不卡):**
+- 知识点列表 / 步骤拆解 → ContentCard
+- 输入对输出 → TwoColumn
+- 数值/时长前后对比 → BeforeAfter
+- 几何题 → Triangle
+
+**写 custom(真生动):**
+- 物理过程(运动、振动、碰撞)→ 抄 DoublePendulum 范式
+- 时间线 / 量级对比(指数、对数)→ 抄 PaperFold 范式
+- 算法流程 / 状态变化 / 信息流→ 抄 AlgorithmBubble 范式
+- 化学反应、生物过程、电路、流程图、地图… → 必写 custom
+
+**关键判断**:如果你的内容会让观众想看"它怎么动的",就要 custom,内置排版做不出"动"的感觉。
 
 ## 推荐用户动作
 

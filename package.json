@@ -1,6 +1,6 @@
 {
   "name": "knowledge-explainer-skill",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "把一份 markdown 文稿,自动生成讲解动画视频 — Powered by Remotion + AI Agent",
   "bin": {
     "knowledge-explainer": "./cli.js"
