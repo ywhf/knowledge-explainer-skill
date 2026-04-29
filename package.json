@@ -18,8 +18,19 @@
     "skill",
     "claude-code"
   ],
-  "author": "nyx-research-lab",
+  "author": {
+    "name": "nyx研究所",
+    "url": "https://github.com/znyupup"
+  },
   "license": "MIT",
+  "homepage": "https://github.com/znyupup/knowledge-explainer-skill",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/znyupup/knowledge-explainer-skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/znyupup/knowledge-explainer-skill/issues"
+  },
   "dependencies": {
     "@remotion/bundler": "^4.0.450",
     "@remotion/cli": "^4.0.450",

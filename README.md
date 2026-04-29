@@ -186,9 +186,20 @@ out/video.mp4
 
 每个 scene 是 `{template, props, durationInFrames}` 三元组。Generator 把它们组合成一个 Remotion `<Composition>`,用 `<Sequence>` 串联,然后调 Remotion CLI 渲染。
 
-## License
+## 👤 作者
 
-MIT — 你可以自由修改、商用、二次封装。
+**nyx研究所** — [GitHub](https://github.com/znyupup) · [B站 @nyx研究所](https://space.bilibili.com/4330525) · 小红书 @nyx研究所 · [X / Twitter](https://x.com/znyupup_music)
+
+姊妹项目: [ai-video-editing-skill](https://github.com/znyupup/ai-video-editing-skill) — AI Agent 自动剪辑旅行 Vlog
+
+## 📄 License
+
+MIT — 随便用,标注来源就行。
+
+## 致谢
+
+- [Remotion](https://www.remotion.dev/) — 用 React 渲染视频的核心引擎
+- [ffmpeg](https://ffmpeg.org/) — 视频处理的瑞士军刀
 
 ## 反馈
 

@@ -1,10 +1,16 @@
 ---
 name: knowledge-explainer-skill
+description: 把 markdown / 笔记类文档自动生成讲解动画视频，Remotion 渲染、本地跑、不依赖云 API。by nyx研究所 (GitHub @znyupup · B站/小红书 @nyx研究所)
 version: 0.2.0
 type: video-generation
+tags: [video-generation, remotion, knowledge-explainer, animation, agent]
+author: nyx研究所 (https://github.com/znyupup)
+status: stable
 ---
 
 # knowledge-explainer-skill
+
+**Author:** nyx研究所 · [GitHub](https://github.com/znyupup) · [B站 @nyx研究所](https://space.bilibili.com/4330525) · 小红书 @nyx研究所 · [X @znyupup_music](https://x.com/znyupup_music)
 
 > Skill 元信息文件 — 给 AI agent 读取使用
 
