@@ -1,12 +1,5 @@
-# knowledge-explainer-skill
-
-**Author:** nyx研究所 · [GitHub](https://github.com/znyupup) · [B站 @nyx研究所](https://space.bilibili.com/4330525) · 小红书 @nyx研究所 · [X @znyupup_music](https://x.com/znyupup_music)
-
-把一份 **markdown 文稿**,自动生成**讲解动画视频** — Remotion + AI Agent 驱动。
-
-```bash
-node cli.js examples/script.md out/example.mp4
 ```
+
 
 → 一份文稿 → 一行命令 → 出 mp4。
 
@@ -187,6 +180,61 @@ out/video.mp4
 ```
 
 每个 scene 是 `{template, props, durationInFrames}` 三元组。Generator 把它们组合成一个 Remotion `<Composition>`,用 `<Sequence>` 串联,然后调 Remotion CLI 渲染。
+
+## 🏗 施工图模式 (--multitrack)
+
+> **AI 当策划,人类掌握审美决策权。**
+
+`--multitrack` 是一种**非渲染工作流**,让你在出片前先拿到一份"施工图纸"——如同导演在开拍前拿到分镜图和道具清单。
+
+```
+node cli.js examples/script.md --multitrack
+```
+
+### 输出什么
+
+运行后会在文稿同目录下生成 `srt_tracks/` 文件夹,包含 4 个文件:
+
+| 文件 | 格式 | 内容 |
+|---|---|---|
+| `特效字_红.srt` | SRT 字幕 | **核心概念**,只标首次出现,不超过 8 个 |
+| `特效字_绿.srt` | SRT 字幕 | **公式读法/转折词/数字关键信息** |
+| `配图轨道.srt` | SRT 字幕 | **配图需求清单**,格式 `[IMG: 描述 | 位置 | 动画]` |
+| `施工说明书.md` | Markdown | **完整设计决策**,含配色/字体/动画节奏/场景时间轴 |
+
+### 设计哲学
+
+**为什么要有这个模式？**
+
+大部分 AI 视频工具的问题不是生成不够快,而是生成太快——用户拿到一段 mp4 才发现"这不是我要的",但修改代价已经很高了。
+
+施工图模式把决策权还给人类:
+
+1. **AI 做策划** — 自动从文稿中提取核心概念、公式转折、配图需求
+2. **人类审图纸** — 在花时间渲染前,先审一遍"特效字标得对不对?配图位置合不合理?"
+3. **修改零成本** — 改 SRT 和 Markdown 比改视频渲染参数快一万倍
+4. **逐轨确认后再渲染** — 确定后跑 `node cli.js script.md out/video.mp4` 正常出片
+
+SRT 格式的好处是任何剪辑软件(Pr / Final Cut / DaVinci / 剪映)都能直接导入,作为字幕轨或标记轨使用。
+
+### 工作流示例
+
+```bash
+# 1. 写文稿
+vim examples/my_topic.md
+
+# 2. 跑施工图,看看 AI 怎么理解你的文稿
+node cli.js examples/my_topic.md --multitrack
+
+# 3. 审图: 打开 srt_tracks/施工说明书.md
+#    调整配色建议、场景划分、素材需求
+
+# 4. 把 srt 导入剪辑软件,手动编排
+#    或确认施工图没问题后一步出片:
+node cli.js examples/my_topic.md out/my_topic.mp4
+```
+
+`multitrack.js` 是独立的模块,完全不影响原有的 parser → generator → Remotion 渲染管线。
 
 ## 👤 作者
 
